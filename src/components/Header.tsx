@@ -1,5 +1,6 @@
-import { ShoppingBag, Settings, Share2 } from "lucide-react";
+import { ShoppingBag, Settings, Share2, LogIn } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import ShareModal from "./ShareModal";
 
 interface HeaderProps {
@@ -54,9 +55,10 @@ const Header = ({ cartCount, storeName, storeLogo }: HeaderProps) => {
                 <span className="hidden sm:inline">Compartir</span>
               </button>
               
-              <button className="header-btn header-btn-outline p-2">
-                <Settings className="w-4 h-4" />
-              </button>
+              <Link to="/auth" className="header-btn header-btn-outline p-2 flex items-center gap-2">
+                <LogIn className="w-4 h-4" />
+                <span className="hidden sm:inline">Admin</span>
+              </Link>
 
               <button className="header-btn header-btn-outline p-2 relative">
                 <ShoppingBag className="w-4 h-4" />
