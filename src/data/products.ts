@@ -1,3 +1,20 @@
+
+// 1. Importa la imagen al principio del archivo
+import reforcementgelImg from '../assets/pro/reforcementgel.jpg';
+import rubberImg from '../assets/pro/rubber.jpg';
+import milkiImg from '../assets/pro/milki.jpg';
+import protectionImg from '../assets/pro/protection.jpg';
+import ultraglossyImg from '../assets/pro/ultraglossy.jpg';
+import velvetImg from '../assets/pro/velvet.jpg';
+import basecoatacidImg from '../assets/pro/basecoatacid.jpg';
+import activacionrepairImg from '../assets/pro/activacionrepair.jpg';
+
+import top_finish_gelImg from '../assets/pre/top_finish_gel.jpg';
+import primerImg from '../assets/pre/primer.jpg';
+import pressGelImg from '../assets/pre/pressGel.jpg';
+import acidPrimerImg from '../assets/pre/acidPrimer.jpg';
+
+
 export interface Product {
   id: string;
   name: string;
@@ -6,6 +23,8 @@ export interface Product {
   image: string;
   category: string;
   description?: string;
+  // Añade esta línea:
+  wholesale?: { cant: string; price: number }[];
 }
 
 export interface Category {
@@ -15,7 +34,7 @@ export interface Category {
 
 export const categories: Category[] = [
   { id: "all", name: "Todo" },
-  { id: "camisetas", name: "Camisetas" },
+  { id: "preparadores", name: "Preparadores" },
   { id: "hoodies", name: "Hoodies" },
   { id: "accesorios", name: "Accesorios" },
 ];
@@ -23,74 +42,184 @@ export const categories: Category[] = [
 export const products: Product[] = [
   {
     id: "1",
-    name: "Camiseta Developer Pro",
-    price: 80.00,
+    name: "Reinforcement Gel Polish",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop",
-    category: "camisetas",
-    description: "Camiseta 100% algodón para desarrolladores",
+    image: reforcementgelImg,
+    category: "preparadores",
+    description: "Base densa, cristalina y resistente que aporta dureza y protección. Su efecto “titanio” evita que el esmalte semipermanente salte por golpes o torceduras. Ideal para fijas stress y decoraciones pequeñas, además de encapsular glitter, cola de sirena, ala de ángel y más.",
+    wholesale: [
+      { cant: "Unidad", price: 22 },
+      { cant: "Docena (12 unds)", price: 20 },
+      { cant: "Cajón (144 unds)", price: 15 },
+    ],
   },
   {
     id: "2",
-    name: "Polo Frontend 2025",
-    price: 50.00,
+    name: "Rubber base coat",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=400&fit=crop",
-    category: "camisetas",
-    description: "Diseño exclusivo para frontenders",
+    image: rubberImg,
+    category: "preparadores",
+    description: "Base cristalina, densa y autonivelable que aporta dureza y protección. Con efecto titanio, evita saltosdel esmalte semipermanente y permite nivelación rápida sin derrames.",
+                // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
   },
   {
     id: "3",
-    name: "Hoodie Designer UX/UI",
-    price: 120.00,
+    name: "Milky White topo coat",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop",
+    image: milkiImg,
     category: "hoodies",
-    description: "Hoodie premium para diseñadores",
+    description: "Acabado lechoso y elegante, perfecto para degradé, encapsulados y manicura francesa, con brillo duradero.",
+            // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
   },
   {
     id: "4",
-    name: "Gorra Tech Startup",
-    price: 35.00,
+    name: "Protection Press on",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=400&fit=crop",
+    image: protectionImg,
     category: "accesorios",
-    description: "Gorra ajustable con bordado",
+    description: "Top coat de protección para uñas postizas que te ofrece resultados profesionales y un brillo deslumbrante.",
+                // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
+    
   },
   {
     id: "5",
-    name: "Camiseta Backend Master",
-    price: 55.00,
+    name: "Ultra glossy ",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=400&fit=crop",
-    category: "camisetas",
-    description: "Para los que dominan el servidor",
+    image: ultraglossyImg,
+    category: "preparadores",
+    description: "Finalizador ultra brillante para esmalte semipermanente y estructuras acrílicas o de gel. Prolonga la duración y protege con filtros UV contra el amarillamiento del acabado.",
+            // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
   },
   {
     id: "6",
-    name: "Hoodie Full Stack",
-    price: 130.00,
+    name: "Velvet",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=400&fit=crop",
+    image: velvetImg,
     category: "hoodies",
-    description: "Comodidad para sesiones de código",
+    description: "Finalizador ultra-mate efecto terciopelo. Sella y matiza cualquier en cualquier color de esmalte semipermanente con acabado perfecto",
+        // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
   },
   {
     id: "7",
-    name: "Stickers Pack Dev",
-    price: 15.00,
+    name: "Base Coat Acid",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop",
-    category: "accesorios",
-    description: "Pack de 20 stickers tech",
+    image: basecoatacidImg,
+    category: "preparadores",
+    description: "Base Coat Ácido Cherimoya de uso profesional. Protege la uña natural, mejora la adhesión y el acabado, brindando mayor durabilidad a sistemas en gel, acrílico o polygel",
+    // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
   },
   {
     id: "8",
-    name: "Polo React Developer",
-    price: 60.00,
+    name: "Activation Repairr",
+    price: 22.00,
     currency: "S/",
-    image: "https://images.unsplash.com/photo-1622445275576-721325763afe?w=400&h=400&fit=crop",
-    category: "camisetas",
-    description: "Diseño minimalista React",
+    image: activacionrepairImg,
+    category: "preparadores",
+    description: "Intensifica el color en sistemas de uñas. Brillo resistente de alto impacto que dura más de 25 días.",
+     // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 22 },
+    { cant: "Docena (12 unds)", price: 20 },
+    { cant: "Cajón (144 unds)", price: 15 },
+  ]
+  },
+
+  {
+    id: "9",
+    name: "top finish gel ",
+    price: 17.00,
+    currency: "S/",
+    image: top_finish_gelImg,
+    category: "preparadores",
+    description: "Es un TOP COAT que aporta mucho brillo y resistencia al acabado de tus uñas, tanto de acrílico como de gel.",
+     // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 17 },
+    { cant: "Docena (12 unds)", price: 15 },
+    { cant: "Cajón (144 unds)", price: 12 },
+  ]
+  },
+  {
+    id: "10",
+    name: "Primer",
+    price: 17.00,
+    currency: "S/",
+    image: primerImg,
+    category: "hoodies",
+    description: "Su fórmula a base de alcohol isopropílico y acetona, genera una deshidratación suave. No requiere curado en cabina UV.",
+        // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 17 },
+    { cant: "Docena (12 unds)", price: 15 },
+    { cant: "Cajón (144 unds)", price: 12 },
+  ]
+  },
+  {
+    id: "11",
+    name: "Press Gel",
+    price: 17.00,
+    currency: "S/",
+    image: pressGelImg,
+    category: "preparadores",
+    description: "Prepara las uñas, aplica de pH y base coat. Aplica Press Gel, coloca el tip sin burbujas y cura en lámpara LED de 1 a 2 minutos.",
+    // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 17 },
+    { cant: "Docena (12 unds)", price: 15 },
+    { cant: "Cajón (144 unds)", price: 12 },
+  ]
+  },
+  {
+    id: "12",
+    name: "Acid Primer",
+    price: 17.00,
+    
+    currency: "S/",
+    image: acidPrimerImg,
+    category: "preparadores",
+    description: "El primer con ácido se usa para uñas grasas o con sudoración excesiva que causan levantamiento del producto.",
+        // Añade esto:
+    wholesale: [
+    { cant: "Unidad", price: 17 },
+    { cant: "Docena (12 unds)", price: 15 },
+    { cant: "Cajón (144 unds)", price: 12 },
+  ]
   },
 ];

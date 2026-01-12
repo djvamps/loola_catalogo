@@ -1,4 +1,5 @@
 import { Plus, Info } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Product } from "@/data/products";
 import { toast } from "sonner";
 
@@ -8,9 +9,15 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
+  const navigate = useNavigate();
+
   const handleAdd = () => {
     onAddToCart(product);
     toast.success(`${product.name} añadido al carrito`);
+  };
+
+  const handleViewDetails = () => {
+    navigate(`/product/${product.id}`);
   };
 
   return (
@@ -42,8 +49,10 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
             Añadir
           </button>
           
-          <button className="p-2 border border-border rounded-lg hover:bg-muted transition-colors">
-            <Info className="w-4 h-4 text-muted-foreground" />
+          <button 
+            onClick={handleViewDetails}
+            className="p-2 border border-border rounded-lg hover:bg-muted transition-colors"
+          >
           </button>
         </div>
       </div>

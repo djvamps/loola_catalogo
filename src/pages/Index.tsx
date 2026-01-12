@@ -55,7 +55,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header cartCount={cart.length} storeName="Mi Tienda" />
+      <Header cartCount={cart.length} storeName="loolanails" />
 
       <HeroBanner image={heroBanner} title="Catálogo de Productos" />
 

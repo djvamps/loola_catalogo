@@ -136,6 +136,10 @@
     @apply fixed bottom-6 right-6 w-14 h-14 bg-[hsl(var(--whatsapp))] text-white rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center z-50;
   }
 
+  .btn-whatsapp-large {
+    @apply bg-[hsl(var(--whatsapp))] text-white rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:bg-[hsl(var(--whatsapp))]/90 active:scale-95;
+  }
+
   .header-btn {
     @apply px-4 py-2 rounded-lg text-sm font-medium transition-colors;
   }
